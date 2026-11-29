@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { MdEmail, MdArrowOutward } from "react-icons/md";
+import {
+  MdEmail,
+  MdArrowOutward,
+  MdPlace,
+  MdSchool,
+  MdAutoAwesome,
+  MdEmojiEvents,
+} from "react-icons/md";
 import { TbNotes } from "react-icons/tb";
 import Cursor from "./components/Cursor";
 import HoverLink from "./components/HoverLink";
@@ -137,26 +144,29 @@ function About() {
           <p className="about-text">{about}</p>
         </div>
         <aside className="about-card reveal">
+          <span className="corner tl" aria-hidden="true" />
+          <span className="corner br" aria-hidden="true" />
           <div className="about-row">
-            <span className="label">Based in</span>
-            <span>{site.location}</span>
+            <span className="label">
+              <MdPlace /> From
+            </span>
+            <span className="about-value">{site.location}</span>
           </div>
           <div className="about-row">
-            <span className="label">Studied</span>
-            <span>
+            <span className="label">
+              <MdSchool /> Studied
+            </span>
+            <span className="about-value">
               {education.school}
-              <br />
               <small>
                 {education.degree}, {education.date}
               </small>
             </span>
           </div>
           <div className="about-row">
-            <span className="label">Grades</span>
-            <span>{education.notes.join(", ")}</span>
-          </div>
-          <div className="about-row">
-            <span className="label">Into</span>
+            <span className="label">
+              <MdAutoAwesome /> Into
+            </span>
             <span className="chips">
               {education.interests.map((x) => (
                 <span className="chip" key={x}>
@@ -195,8 +205,20 @@ function Work() {
         <h2>
           My <span>work</span>
         </h2>
-        <p>Things I've built, mostly at hackathons and on my own time.</p>
       </div>
+      <ul className="award-strip reveal" aria-label="Awards">
+        {awards.map((a) => (
+          <li key={a.title}>
+            <MdEmojiEvents className="award-icon" aria-hidden="true" />
+            <span className="award-title">{a.title}</span>
+            <span className="award-detail">
+              {a.detail}
+              {a.year && ` · ${a.year}`}
+            </span>
+            {a.project && <span className="award-for">for {a.project}</span>}
+          </li>
+        ))}
+      </ul>
       <div className="projects">
         {projects.map((p, n) => {
           const primary = p.links[0]?.href;
@@ -213,6 +235,11 @@ function Work() {
                 <div className="project-num">0{n + 1}</div>
                 <h3>{p.title}</h3>
                 <p className="project-tag">{p.tag}</p>
+                {p.award && (
+                  <p className="project-award">
+                    <MdEmojiEvents aria-hidden="true" /> {p.award}
+                  </p>
+                )}
                 <p className="project-desc">{p.description}</p>
                 <ul className="stack">
                   {p.stack.map((s) => (
@@ -270,7 +297,12 @@ function Experience() {
 }
 
 function Skills() {
-  const all = skills.flatMap((g) => g.items);
+  const [play, setPlay] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlay(!mq.matches);
+  }, []);
+
   return (
     <section className="section skills" id="skills">
       <div className="section-head reveal">
@@ -278,46 +310,29 @@ function Skills() {
           What I <span>use</span>
         </h2>
       </div>
-      <div className="marquee-wrap" aria-hidden="true">
-        <Marquee speed={35} gradient={false} autoFill pauseOnHover>
-          {all.map((s) => (
-            <span className="pill" key={s}>
-              {s}
-            </span>
-          ))}
-        </Marquee>
-      </div>
-      <div className="skill-grid">
-        {skills.map((g) => (
-          <div className="skill-group reveal" key={g.group}>
-            <h3>{g.group}</h3>
-            <ul>
-              {g.items.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+      <div className="skill-rows">
+        {skills.map((g, n) => (
+          <div className="skill-row" key={g.group}>
+            <h3 className="skill-label">{g.group}</h3>
+            <div className="skill-track">
+              <Marquee
+                speed={30 + n * 4}
+                direction={n % 2 ? "right" : "left"}
+                gradient={false}
+                autoFill
+                play={play}
+                pauseOnHover
+              >
+                {g.items.map((s) => (
+                  <span className="pill" key={s}>
+                    {s}
+                  </span>
+                ))}
+              </Marquee>
+            </div>
           </div>
         ))}
       </div>
-    </section>
-  );
-}
-
-function Awards() {
-  return (
-    <section className="section awards" id="awards">
-      <div className="section-head reveal">
-        <h2>Awards</h2>
-      </div>
-      <ul className="award-list">
-        {awards.map((a) => (
-          <li className="reveal" key={a.title + a.detail}>
-            <span className="award-title">{a.title}</span>
-            <span className="award-detail">{a.detail}</span>
-            <span className="award-year">{a.year}</span>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -372,7 +387,6 @@ export default function App() {
         <Work />
         <Experience />
         <Skills />
-        <Awards />
         <Contact />
       </main>
     </>

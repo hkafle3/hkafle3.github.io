@@ -11,17 +11,16 @@ export const site = {
   github: "https://github.com/hkafle3",
   resume: "/resume.pdf",
   intro:
-    "Math and computer science grad from NYU who builds AI tools and likes explaining how things work.",
+    "NYU math and computer science grad from Brooklyn who builds AI tools and likes explaining how things work.",
 };
 
 export const about =
-  "I studied mathematics and computer science at NYU and graduated in May 2026. I like hard problems, especially where math turns into something people can actually use. I've spent four years teaching math, so I'm used to explaining a concept based on someone's background. Lately I've been building AI tools at hackathons and on my own, and I'm most interested in work that mixes technical problem solving with working with people. Outside of that I do judo, rock climbing, hiking, guitar and write poetry.";
+  "I recently graduated from NYU with a degree in mathematics and computer science. I love applied mathematics, especially in the security, climate and health domains. Lately I've been building AI tools at hackathons and on my own, and I'm most interested in work that mixes technical problem solving with working with people. Outside of that I'm into judo, rock climbing, hiking, guitar and poetry.";
 
 export const education = {
   school: "New York University",
   degree: "BA Mathematics & Computer Science",
   date: "May 2026",
-  notes: ["Major GPA 3.9", "Dean's List"],
   interests: [
     "Cryptography",
     "Algebra and number theory",
@@ -35,6 +34,7 @@ export type Link = { label: string; href: string };
 export type Project = {
   title: string;
   tag: string;
+  award?: string;
   description: string;
   stack: string[];
   image?: string;
@@ -44,7 +44,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Ratio",
-    tag: "2nd place, Columbia Law School FairTrial AI Hackathon",
+    tag: "AI legal assistant",
+    award: "2nd place, Columbia Law School FairTrial AI Hackathon",
     description:
       "An offline AI tool that checks trial records against international fair trial laws and points lawyers to the exact sentence behind every finding. It also has a case chat that cites its sources. Everything runs on one laptop with no internet.",
     stack: ["React", "Python", "SQLite", "Ollama"],
@@ -56,7 +57,8 @@ export const projects: Project[] = [
   },
   {
     title: "TrailBlazer",
-    tag: "OpenSpace Award, NASA Space Apps NYC 2026",
+    tag: "NASA telescope photo explorer",
+    award: "OpenSpace Award, NASA Space Apps NYC 2026",
     description:
       "A free website to explore about 273,000 NASA telescope photos and spot moving comets. I built it with a team of 3, and we're presenting it at the Hayden Planetarium.",
     stack: ["JavaScript", "Cloudflare", "Python"],
@@ -74,32 +76,6 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Python", "FastAPI", "Ollama"],
     image: "/images/inspectar.webp",
     links: [{ label: "GitHub", href: "https://github.com/hkafle3/InspectAR" }],
-  },
-  {
-    title: "American Squeeze",
-    tag: "Cost of living data",
-    description:
-      "A data pipeline that pulls three federal data sources into one PostgreSQL database. I use it for cost of living analysis.",
-    stack: ["Python", "SQL", "PostgreSQL"],
-    links: [{ label: "GitHub", href: "https://github.com/hkafle3/AmericanSqueeze" }],
-  },
-  {
-    title: "IronLung",
-    tag: "Rust inference engine",
-    description:
-      "A neural network inference engine I wrote by hand in Rust for a chest X-ray pneumonia classifier. I also built an attack that flips its predictions with tiny changes to the image.",
-    stack: ["Rust", "PyTorch"],
-    image: "/images/ironlung.webp",
-    links: [{ label: "GitHub", href: "https://github.com/hkafle3/IronLung" }],
-  },
-  {
-    title: "HODIT",
-    tag: "Medical diagnosis engine",
-    description:
-      "A medical diagnosis engine built on Naive Bayes. It reaches 92.9% top-1 accuracy.",
-    stack: ["Python", "Naive Bayes"],
-    // [ADD LINK] the HODIT repo is private right now
-    links: [],
   },
 ];
 
@@ -135,9 +111,10 @@ export const experience: Job[] = [
       "Fundraising and donor data analysis for youth sports programs.",
   },
   {
-    role: "Volunteer Reviewer",
-    org: "Academic journal",
-    description: "Checking references and citations.",
+    role: "Reviewer",
+    org: "IJBAS",
+    description:
+      "I review papers for the journal before they go out. I trace every reference and citation back to its source to make sure it really says what the paper claims it does.",
   },
 ];
 
@@ -171,7 +148,7 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const awards = [
-  { title: "OpenSpace Award", detail: "NASA Space Apps Challenge NYC", year: "2026" },
-  { title: "2nd place", detail: "Columbia Law School FairTrial AI Hackathon", year: "2026" },
-  { title: "Dean's List", detail: "NYU", year: "" },
+  { title: "OpenSpace Award", detail: "NASA Space Apps Challenge NYC", year: "2026", project: "TrailBlazer" },
+  { title: "2nd place", detail: "Columbia Law School FairTrial AI Hackathon", year: "2026", project: "Ratio" },
+  { title: "Dean's List", detail: "New York University", year: "", project: "" },
 ];
