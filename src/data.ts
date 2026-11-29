@@ -4,7 +4,7 @@
 
 export const site = {
   name: "Hardik Kafle",
-  initials: "HK",
+  initials: "HPK",
   location: "Brooklyn, NY",
   email: "hpk.kafle@gmail.com",
   linkedin: "https://linkedin.com/in/hkafle",
@@ -147,8 +147,3 @@ export const skills: { group: string; items: string[] }[] = [
   },
 ];
 
-export const awards = [
-  { title: "OpenSpace Award", detail: "NASA Space Apps Challenge NYC", year: "2026", project: "TrailBlazer" },
-  { title: "2nd place", detail: "Columbia Law School FairTrial AI Hackathon", year: "2026", project: "Ratio" },
-  { title: "Dean's List", detail: "New York University", year: "", project: "" },
-];

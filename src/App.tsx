@@ -21,17 +21,15 @@ import {
   projects,
   experience,
   skills,
-  awards,
   type Project,
 } from "./data";
 
-const rotating = ["hard problems", "building AI tools", "explaining math"];
+const rotating = ["build AI tools", "explain math", "love hard problems"];
 
 const navLinks = [
   { id: "about", label: "ABOUT" },
   { id: "work", label: "WORK" },
   { id: "experience", label: "EXPERIENCE" },
-  { id: "contact", label: "CONTACT" },
 ];
 
 function Header() {
@@ -47,9 +45,6 @@ function Header() {
     <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
       <a href="#top" className="brand" aria-label="Back to top">
         {site.initials}
-      </a>
-      <a href={`mailto:${site.email}`} className="header-email">
-        {site.email}
       </a>
       <nav>
         <ul>
@@ -109,13 +104,15 @@ function Hero() {
           </h1>
         </div>
         <div className="hero-side">
-          <p className="hero-like">I like</p>
           <p className="hero-rotate" aria-live="polite">
-            {rotating.map((word, n) => (
-              <span key={word} className={n === i ? "on" : ""}>
-                {word}
-              </span>
-            ))}
+            <span className="hero-i">I</span>
+            <span className="hero-words">
+              {rotating.map((word, n) => (
+                <span key={word} className={n === i ? "on" : ""}>
+                  {word}
+                </span>
+              ))}
+            </span>
           </p>
           <p className="hero-intro">{site.intro}</p>
           <div className="hero-actions">
@@ -206,19 +203,6 @@ function Work() {
           My <span>work</span>
         </h2>
       </div>
-      <ul className="award-strip reveal" aria-label="Awards">
-        {awards.map((a) => (
-          <li key={a.title}>
-            <MdEmojiEvents className="award-icon" aria-hidden="true" />
-            <span className="award-title">{a.title}</span>
-            <span className="award-detail">
-              {a.detail}
-              {a.year && ` · ${a.year}`}
-            </span>
-            {a.project && <span className="award-for">for {a.project}</span>}
-          </li>
-        ))}
-      </ul>
       <div className="projects">
         {projects.map((p, n) => {
           const primary = p.links[0]?.href;
@@ -337,43 +321,6 @@ function Skills() {
   );
 }
 
-function Contact() {
-  return (
-    <section className="section contact" id="contact">
-      <h2 className="contact-title reveal">Contact</h2>
-      <p className="contact-lead reveal">
-        The easiest way to reach me is email. I'm happy to talk about any of these projects.
-      </p>
-      <div className="contact-grid">
-        <div className="contact-box">
-          <h4>Email</h4>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <h4>Location</h4>
-          <p>{site.location}</p>
-        </div>
-        <div className="contact-box">
-          <h4>Elsewhere</h4>
-          <a href={site.github} target="_blank" rel="noreferrer">
-            GitHub <MdArrowOutward />
-          </a>
-          <a href={site.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <MdArrowOutward />
-          </a>
-          <a href={site.resume} target="_blank" rel="noreferrer">
-            Resume <MdArrowOutward />
-          </a>
-        </div>
-        <div className="contact-box contact-sign">
-          <p>
-            Designed and built by <span>{site.name}</span>
-          </p>
-          <small>© {new Date().getFullYear()}</small>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   useReveal();
   return (
@@ -387,7 +334,6 @@ export default function App() {
         <Work />
         <Experience />
         <Skills />
-        <Contact />
       </main>
     </>
   );
