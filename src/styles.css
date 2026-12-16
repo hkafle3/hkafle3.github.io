@@ -140,7 +140,7 @@ body.has-cursor .cursor {
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: 64px var(--gutter) 48px;
+  padding: 56px var(--gutter);
 }
 .starfield {
   /* one sky behind the whole page; it dims as you scroll past the hero */
@@ -175,12 +175,11 @@ body.has-cursor .cursor {
   max-width: var(--max);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  /* size the two columns to their content and center the pair on screen */
+  grid-template-columns: auto 440px;
+  justify-content: center;
   align-items: end;
-  gap: 48px;
-}
-.hero-name {
-  text-align: center;
+  gap: 48px 88px;
 }
 .hero-hello {
   font-family: var(--head);
@@ -756,8 +755,8 @@ body.has-cursor .cursor {
 
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
-    .hero-inner {
-    grid-template-columns: 1fr;
+  .hero-inner {
+    grid-template-columns: minmax(0, 460px);
     align-items: start;
     gap: 36px;
   }
