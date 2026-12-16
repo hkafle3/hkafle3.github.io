@@ -125,9 +125,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      <a href="#about" className="scroll-hint" aria-label="Scroll to about">
-        <span />
-      </a>
     </section>
   );
 }
