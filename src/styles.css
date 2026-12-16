@@ -683,35 +683,35 @@ a:hover .hover-in {
 
 /* ---------- skills ---------- */
 .skill-rows {
-  border-top: 1px solid var(--line);
-}
-.skill-row {
+  /* full-bleed: rows run the width of the window, edges fade out */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   display: grid;
-  grid-template-columns: 180px 1fr;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.skill-label {
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding: 22px 0;
+  gap: 14px;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .skill-track {
   min-width: 0;
-  padding: 16px 0;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0 6px;
-  padding: 9px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
   font-size: 15px;
   white-space: nowrap;
   transition: border-color 0.2s, color 0.2s;
+}
+.pill svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  opacity: 0.85;
 }
 .pill:hover {
   border-color: var(--accent);
@@ -899,12 +899,6 @@ a:hover .hover-in {
   .award-strip li + li {
     border-left: 0;
     border-top: 1px solid var(--line);
-  }
-  .skill-row {
-    grid-template-columns: 1fr;
-  }
-  .skill-label {
-    padding: 18px 0 0;
   }
   .about-card {
     padding: 4px 20px;

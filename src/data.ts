@@ -1,3 +1,14 @@
+import type { IconType } from "react-icons";
+import {
+  SiPython, SiTypescript, SiJavascript, SiR, SiCplusplus, SiKotlin, SiRust,
+  SiAnthropic, SiClaude, SiModelcontextprotocol, SiOllama, SiPandas,
+  SiScikitlearn, SiPytorch, SiPostgresql, SiReact, SiNextdotjs, SiFastapi,
+  SiGit, SiDocker, SiJupyter,
+} from "react-icons/si";
+import { FaJava, FaAws } from "react-icons/fa6";
+import { TbDatabase, TbBrandOpenai, TbFileTypeXls, TbChartBar } from "react-icons/tb";
+import { LuSearch, LuBot } from "react-icons/lu";
+
 // All site copy lives here so it is easy to edit in one place.
 // Writing rules: plain and conversational, no colons or em dashes in sentences,
 // no buzzwords, 2 to 3 short sentences per project.
@@ -118,32 +129,58 @@ export const experience: Job[] = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
+// Each row scrolls as its own conveyor belt. Rows are grouped by theme but
+// not labelled, so keep them roughly equal in length.
+export type Skill = { name: string; icon: IconType };
+export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Languages",
-    items: ["Python", "SQL", "TypeScript/JavaScript", "R", "C/C++", "Java", "Kotlin", "Rust"],
+    items: [
+      { name: "Python", icon: SiPython },
+      { name: "SQL", icon: TbDatabase },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "R", icon: SiR },
+      { name: "C/C++", icon: SiCplusplus },
+      { name: "Java", icon: FaJava },
+      { name: "Kotlin", icon: SiKotlin },
+      { name: "Rust", icon: SiRust },
+    ],
   },
   {
     group: "AI",
-    items: ["Claude and OpenAI APIs", "RAG", "AI agents", "MCP", "Ollama", "Claude Code"],
+    items: [
+      { name: "Claude API", icon: SiAnthropic },
+      { name: "OpenAI API", icon: TbBrandOpenai },
+      { name: "Claude Code", icon: SiClaude },
+      { name: "RAG", icon: LuSearch },
+      { name: "AI agents", icon: LuBot },
+      { name: "MCP", icon: SiModelcontextprotocol },
+      { name: "Ollama", icon: SiOllama },
+    ],
   },
   {
     group: "Data and web",
     items: [
-      "pandas",
-      "scikit-learn",
-      "PyTorch",
-      "PostgreSQL",
-      "React",
-      "Next.js",
-      "FastAPI",
-      "Excel",
-      "Tableau/Power BI",
+      { name: "pandas", icon: SiPandas },
+      { name: "scikit-learn", icon: SiScikitlearn },
+      { name: "PyTorch", icon: SiPytorch },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "FastAPI", icon: SiFastapi },
     ],
   },
   {
     group: "Tools",
-    items: ["Git", "Docker", "AWS (S3, Athena)", "Jupyter"],
+    items: [
+      { name: "Git", icon: SiGit },
+      { name: "Docker", icon: SiDocker },
+      { name: "AWS (S3, Athena)", icon: FaAws },
+      { name: "Jupyter", icon: SiJupyter },
+      { name: "Excel", icon: TbFileTypeXls },
+      { name: "Tableau/Power BI", icon: TbChartBar },
+    ],
   },
 ];
 

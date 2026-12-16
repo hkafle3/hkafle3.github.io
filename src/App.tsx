@@ -293,24 +293,22 @@ function Skills() {
       </div>
       <div className="skill-rows">
         {skills.map((g, n) => (
-          <div className="skill-row" key={g.group}>
-            <h3 className="skill-label">{g.group}</h3>
-            <div className="skill-track">
-              <Marquee
-                speed={30 + n * 4}
-                direction={n % 2 ? "right" : "left"}
-                gradient={false}
-                autoFill
-                play={play}
-                pauseOnHover
-              >
-                {g.items.map((s) => (
-                  <span className="pill" key={s}>
-                    {s}
-                  </span>
-                ))}
-              </Marquee>
-            </div>
+          <div className="skill-track" key={g.group} aria-label={g.group}>
+            <Marquee
+              speed={28 + n * 3}
+              direction={n % 2 ? "right" : "left"}
+              gradient={false}
+              autoFill
+              play={play}
+              pauseOnHover
+            >
+              {g.items.map(({ name, icon: Icon }) => (
+                <span className="pill" key={name}>
+                  <Icon aria-hidden="true" />
+                  {name}
+                </span>
+              ))}
+            </Marquee>
           </div>
         ))}
       </div>
