@@ -357,28 +357,6 @@ a:hover .hover-in {
 .btn-solid:hover {
   background: transparent;
 }
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  width: 22px;
-  height: 36px;
-  margin-left: -11px;
-  border: 1.5px solid var(--muted);
-  border-radius: 12px;
-}
-.scroll-hint span {
-  position: absolute;
-  left: 50%;
-  top: 7px;
-  width: 3px;
-  height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--muted);
-  animation: wheel 1.8s infinite;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -391,17 +369,6 @@ a:hover .hover-in {
     filter: blur(0);
   }
 }
-@keyframes wheel {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 /* ---------- sections ---------- */
 .section {
   position: relative;
@@ -941,9 +908,6 @@ a:hover .hover-in {
   }
   .about-card {
     padding: 4px 20px;
-  }
-  .scroll-hint {
-    display: none;
   }
 }
 
