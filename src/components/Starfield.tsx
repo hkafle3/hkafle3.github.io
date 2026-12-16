@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 
-// Quiet star field behind the hero, with the odd comet going by.
+// Quiet star field behind the whole page, with the odd comet going by.
+// Full brightness over the hero, then it eases down to a dimmer sky as you
+// scroll, so the stars never vanish. Stars drift slightly with scroll.
 const Starfield = () => {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -29,14 +31,24 @@ const Starfield = () => {
       }));
     };
 
+    const DIM = 0.35; // brightness once you're past the hero
+    const brightness = () => {
+      const t = Math.min(Math.max((window.scrollY - h * 0.2) / (h * 0.8), 0), 1);
+      const eased = t * t * (3 - 2 * t);
+      return 1 - (1 - DIM) * eased;
+    };
+
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
+      const b = brightness();
+      const shift = reduce ? 0 : window.scrollY * 0.08;
       for (const st of stars) {
         if (!reduce) st.a += st.s;
-        const o = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.a));
+        const o = (0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.a))) * b;
+        const y = (((st.y - shift) % h) + h) % h;
         ctx.fillStyle = `rgba(226, 232, 245, ${o})`;
         ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.arc(st.x, y, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
       if (!reduce) {
@@ -49,7 +61,7 @@ const Starfield = () => {
             comet.x, comet.y,
             comet.x - comet.vx * tail / 3.7, comet.y - comet.vy * tail / 3.7
           );
-          g.addColorStop(0, `rgba(242, 184, 128, ${0.9 * comet.life})`);
+          g.addColorStop(0, `rgba(242, 184, 128, ${0.9 * comet.life * b})`);
           g.addColorStop(1, "rgba(242, 184, 128, 0)");
           ctx.strokeStyle = g;
           ctx.lineWidth = 1.6;
@@ -69,11 +81,15 @@ const Starfield = () => {
     resize();
     draw();
     window.addEventListener("resize", resize);
-    if (reduce) window.addEventListener("resize", draw);
+    if (reduce) {
+      window.addEventListener("resize", draw);
+      window.addEventListener("scroll", draw, { passive: true });
+    }
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("resize", draw);
+      window.removeEventListener("scroll", draw);
     };
   }, []);
 

@@ -21,7 +21,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,54 +105,6 @@ body.has-cursor .cursor {
   opacity: 0;
 }
 
-/* ---------- header ---------- */
-.header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 22px var(--gutter);
-  transition: background 0.3s, padding 0.3s, border-color 0.3s;
-  border-bottom: 1px solid transparent;
-}
-.header-scrolled {
-  background: rgba(11, 15, 25, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding-top: 14px;
-  padding-bottom: 14px;
-  border-color: var(--line);
-}
-.brand {
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.04em;
-}
-.header-email {
-  font-size: 14px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-  transition: color 0.2s;
-}
-.header-email:hover {
-  color: var(--text);
-}
-.header ul {
-  display: flex;
-  gap: 36px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.header nav a {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-}
 
 .hover-link {
   display: inline-block;
@@ -225,13 +176,16 @@ a:hover .hover-in {
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: 120px var(--gutter) 80px;
+  padding: 64px var(--gutter) 48px;
 }
 .starfield {
-  position: absolute;
+  /* one sky behind the whole page; it dims as you scroll past the hero */
+  position: fixed;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 .hero-glow {
   position: absolute;
@@ -374,7 +328,7 @@ a:hover .hover-in {
   position: relative;
   max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 120px var(--gutter);
+  padding: 56px var(--gutter);
 }
 .section-head {
   margin-bottom: 56px;
@@ -835,10 +789,7 @@ a:hover .hover-in {
 
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
-  .header-email {
-    display: none;
-  }
-  .hero-inner {
+    .hero-inner {
     grid-template-columns: 1fr;
     align-items: start;
     gap: 36px;
@@ -855,17 +806,6 @@ a:hover .hover-in {
 }
 
 @media (max-width: 720px) {
-  .header {
-    padding-top: 16px;
-    padding-bottom: 16px;
-  }
-  .header ul {
-    gap: 16px;
-  }
-  .header nav a {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-  }
   .side-icons {
     display: none;
   }
@@ -878,11 +818,11 @@ a:hover .hover-in {
     backdrop-filter: blur(8px);
   }
   .hero {
-    padding-top: 110px;
+    padding-top: 56px;
   }
   .section {
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
   .projects {
     gap: 72px;
@@ -906,5 +846,6 @@ a:hover .hover-in {
 }
 
 .section.skills {
-  padding-bottom: 160px;
+  /* just enough room that the fixed resume button never covers the last row */
+  padding-bottom: 88px;
 }

@@ -37,6 +37,7 @@ export const education = {
     "Algebra and number theory",
     "Optimization",
     "Machine learning",
+    "Quantum computing",
   ],
 };
 

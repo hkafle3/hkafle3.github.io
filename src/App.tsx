@@ -26,41 +26,6 @@ import {
 
 const rotating = ["build AI tools", "explain math", "love hard problems"];
 
-const navLinks = [
-  { id: "about", label: "ABOUT" },
-  { id: "work", label: "WORK" },
-  { id: "experience", label: "EXPERIENCE" },
-];
-
-function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
-      <a href="#top" className="brand" aria-label="Back to top">
-        {site.initials}
-      </a>
-      <nav>
-        <ul>
-          {navLinks.map((l) => (
-            <li key={l.id}>
-              <a href={`#${l.id}`}>
-                <HoverLink text={l.label} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
-  );
-}
-
 function SideRail() {
   return (
     <>
@@ -92,7 +57,6 @@ function Hero() {
 
   return (
     <section className="hero" id="top">
-      <Starfield />
       <div className="hero-glow" aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-name">
@@ -321,7 +285,7 @@ export default function App() {
   return (
     <>
       <Cursor />
-      <Header />
+      <Starfield />
       <SideRail />
       <main>
         <Hero />
