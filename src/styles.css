@@ -106,25 +106,6 @@ body.has-cursor .cursor {
 }
 
 
-.hover-link {
-  display: inline-block;
-  overflow: hidden;
-  height: 1.5em;
-  line-height: 1.5em;
-  vertical-align: bottom;
-}
-.hover-in {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
-}
-.hover-in > span {
-  color: var(--accent);
-}
-a:hover .hover-in {
-  transform: translateY(-50%);
-}
-
 /* ---------- side rail ---------- */
 .side-icons {
   position: fixed;
@@ -149,23 +130,6 @@ a:hover .hover-in {
   color: var(--bg);
   background: var(--accent);
   transform: translateY(-2px);
-}
-.resume-button {
-  position: fixed;
-  right: var(--gutter);
-  bottom: 32px;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.resume-button:hover {
-  color: var(--text);
 }
 
 /* ---------- hero ---------- */
@@ -214,6 +178,9 @@ a:hover .hover-in {
   grid-template-columns: 1.15fr 1fr;
   align-items: end;
   gap: 48px;
+}
+.hero-name {
+  text-align: center;
 }
 .hero-hello {
   font-family: var(--head);
@@ -809,14 +776,6 @@ a:hover .hover-in {
   .side-icons {
     display: none;
   }
-  .resume-button {
-    right: 16px;
-    bottom: 16px;
-    padding: 10px 16px;
-    background: rgba(17, 23, 39, 0.9);
-    border: 1px solid var(--line);
-    backdrop-filter: blur(8px);
-  }
   .hero {
     padding-top: 56px;
   }
@@ -845,7 +804,3 @@ a:hover .hover-in {
   }
 }
 
-.section.skills {
-  /* just enough room that the fixed resume button never covers the last row */
-  padding-bottom: 88px;
-}

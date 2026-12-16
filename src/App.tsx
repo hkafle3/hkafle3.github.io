@@ -9,9 +9,7 @@ import {
   MdAutoAwesome,
   MdEmojiEvents,
 } from "react-icons/md";
-import { TbNotes } from "react-icons/tb";
 import Cursor from "./components/Cursor";
-import HoverLink from "./components/HoverLink";
 import Starfield from "./components/Starfield";
 import useReveal from "./components/useReveal";
 import {
@@ -40,10 +38,6 @@ function SideRail() {
           <MdEmail />
         </a>
       </div>
-      <a className="resume-button" href={site.resume} target="_blank" rel="noreferrer">
-        <HoverLink text="RESUME" />
-        <TbNotes />
-      </a>
     </>
   );
 }
