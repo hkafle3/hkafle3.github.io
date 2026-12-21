@@ -1,3 +1,9 @@
+// Project screenshots are imported so the build gives each file a name based on
+// its contents. Replacing an image changes its URL, so nobody sees a cached copy.
+import trailblazerImg from "./assets/projects/trailblazer.jpg";
+import ratioImg from "./assets/projects/ratio.webp";
+import gimliImg from "./assets/projects/gimli.webp";
+import inspectarImg from "./assets/projects/inspectar.webp";
 import type { IconType } from "react-icons";
 import {
   SiPython, SiTypescript, SiJavascript, SiR, SiCplusplus, SiKotlin, SiRust,
@@ -55,7 +61,7 @@ export const projects: Project[] = [
     description:
       "A free website to explore about 273,000 NASA telescope photos and spot moving comets. I built it with a team of 3, and we're presenting it at the Hayden Planetarium.",
     stack: ["JavaScript", "Cloudflare", "Python"],
-    image: "/images/trailblazer.jpg",
+    image: trailblazerImg,
     links: [
       { label: "Live site", href: "https://comet-hunt.comet-hunt.workers.dev" },
       { label: "GitHub", href: "https://github.com/hkafle3/Trailblazer" },
@@ -67,7 +73,7 @@ export const projects: Project[] = [
     description:
       "An offline AI tool that checks trial records against international fair trial laws and points lawyers to the exact sentence behind every finding. It also has a case chat that cites its sources. Everything runs on one laptop with no internet.",
     stack: ["React", "Python", "SQLite", "Ollama"],
-    image: "/images/ratio.webp",
+    image: ratioImg,
     links: [
       { label: "Live site", href: "https://ratio-fair-trial.vercel.app" },
       { label: "GitHub", href: "https://github.com/sahilkharel7/Ratio-Fair-Trial-Hackathon" },
@@ -78,7 +84,7 @@ export const projects: Project[] = [
     description:
       "A sensor on the barbell and an iPhone app that log your workout for you, with no manual entry. The prototype streams motion over Bluetooth, and the app counts reps and logs each set on its own. I'm building it with a teammate.",
     stack: ["Swift", "SwiftUI", "Python", "Bluetooth LE"],
-    image: "/images/gimli.webp",
+    image: gimliImg,
     links: [
       { label: "Live site", href: "https://hkafle3.github.io/Gimli/" },
       {
@@ -94,7 +100,7 @@ export const projects: Project[] = [
     description:
       "Software for MicroLumin M6 smart glasses that walks inspectors through a checklist hands-free. It flags damage from a photo in 1 to 3 seconds and runs fully offline.",
     stack: ["Kotlin", "Python", "FastAPI", "Ollama"],
-    image: "/images/inspectar.webp",
+    image: inspectarImg,
     links: [{ label: "GitHub", href: "https://github.com/hkafle3/InspectAR" }],
   },];
 
