@@ -125,7 +125,7 @@ export const experience: Job[] = [
   {
     role: "Research Editorial Assistant",
     org: "IJBAS",
-    date: "July 2022 to present",
+    date: "July 2026 to present",
     description:
       "I review papers for the journal before they go out. I trace every reference and citation back to its source to make sure it really says what the paper claims it does.",
   },  {
