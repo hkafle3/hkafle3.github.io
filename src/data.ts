@@ -69,7 +69,7 @@ export const projects: Project[] = [
     stack: ["React", "Python", "SQLite", "Ollama"],
     image: "/images/ratio.webp",
     links: [
-      // [ADD LINK] swap in a demo or write-up if you have one
+      { label: "Live site", href: "https://ratio-fair-trial.vercel.app" },
       { label: "GitHub", href: "https://github.com/sahilkharel7/Ratio-Fair-Trial-Hackathon" },
     ],
   },  {
