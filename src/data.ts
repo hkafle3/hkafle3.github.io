@@ -22,23 +22,17 @@ export const site = {
   github: "https://github.com/hkafle3",
   resume: "/resume.pdf",
   intro:
-    "NYU math and computer science grad from Brooklyn who builds AI tools and likes explaining how things work.",
+    "NYU math and computer science grad from Brooklyn who builds AI tools and loves explaining how things work.",
 };
 
 export const about =
-  "I recently graduated from NYU with a degree in mathematics and computer science. I love applied mathematics, especially in the security, climate and health domains. Lately I've been building AI tools at hackathons and on my own, and I'm most interested in work that mixes technical problem solving with working with people. Outside of that I'm into judo, rock climbing, hiking, guitar and poetry.";
+  "I recently graduated from NYU with a degree in mathematics and computer science. I love applied mathematics, especially in the security, climate and health domains. Lately I've been building AI tools at hackathons and on my own, and I'm most interested in work that mixes technical problem solving with working with people. Outside of that I'm into judo, rock climbing, hiking, guitar and poetry!";
 
 export const education = {
   school: "New York University",
   degree: "BA Mathematics & Computer Science",
   date: "May 2026",
-  interests: [
-    "Cryptography",
-    "Algebra and number theory",
-    "Optimization",
-    "Machine learning",
-    "Quantum computing",
-  ],
+  interests: ["Quantum computing", "Applied mathematics"],
 };
 
 export type Link = { label: string; href: string };
@@ -55,19 +49,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Ratio",
-    tag: "AI legal assistant",
-    award: "2nd place, Columbia Law School FairTrial AI Hackathon",
-    description:
-      "An offline AI tool that checks trial records against international fair trial laws and points lawyers to the exact sentence behind every finding. It also has a case chat that cites its sources. Everything runs on one laptop with no internet.",
-    stack: ["React", "Python", "SQLite", "Ollama"],
-    image: "/images/ratio.webp",
-    links: [
-      // [ADD LINK] swap in a demo or write-up if you have one
-      { label: "GitHub", href: "https://github.com/sahilkharel7/Ratio-Fair-Trial-Hackathon" },
-    ],
-  },
-  {
     title: "TrailBlazer",
     tag: "NASA telescope photo explorer",
     award: "OpenSpace Award, NASA Space Apps NYC 2026",
@@ -79,6 +60,33 @@ export const projects: Project[] = [
       { label: "Live site", href: "https://comet-hunt.comet-hunt.workers.dev" },
       { label: "GitHub", href: "https://github.com/hkafle3/Trailblazer" },
     ],
+  },  {
+    title: "Ratio",
+    tag: "AI legal assistant",
+    award: "2nd place, Columbia Law School FairTrial AI Hackathon",
+    description:
+      "An offline AI tool that checks trial records against international fair trial laws and points lawyers to the exact sentence behind every finding. It also has a case chat that cites its sources. Everything runs on one laptop with no internet.",
+    stack: ["React", "Python", "SQLite", "Ollama"],
+    image: "/images/ratio.webp",
+    links: [
+      // [ADD LINK] swap in a demo or write-up if you have one
+      { label: "GitHub", href: "https://github.com/sahilkharel7/Ratio-Fair-Trial-Hackathon" },
+    ],
+  },  {
+    title: "Gimli",
+    tag: "Strength training tracker",
+    description:
+      "A sensor on the barbell and an iPhone app that log your workout for you, with no manual entry. The prototype streams motion over Bluetooth, and the app counts reps and logs each set on its own. I'm building it with a teammate.",
+    stack: ["Swift", "SwiftUI", "Python", "Bluetooth LE"],
+    image: "/images/gimli.webp",
+    links: [
+      { label: "Live site", href: "https://hkafle3.github.io/Gimli/" },
+      {
+        label: "Docs",
+        href: "https://docs.google.com/document/d/1-rKeeaGmnTHwiKPxjOLUkd6rxhtiPMXWKxCNUu0urbI/edit",
+      },
+      { label: "GitHub", href: "https://github.com/hkafle3/Gimli" },
+    ],
   },
   {
     title: "InspectAR",
@@ -88,8 +96,7 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Python", "FastAPI", "Ollama"],
     image: "/images/inspectar.webp",
     links: [{ label: "GitHub", href: "https://github.com/hkafle3/InspectAR" }],
-  },
-];
+  },];
 
 export type Job = {
   role: string;
@@ -106,7 +113,7 @@ export const experience: Job[] = [
     place: "Queens, NY",
     date: "July 2022 to present",
     description:
-      "Math and SAT tutoring for 500+ students. I tracked their results to find where they were falling behind, and SAT scores went up by 10%+.",
+      "Math and SAT tutoring for 500+ students. Helped improve SAT scores by 10% and helped hundreds get into their dream colleges.",
   },
   {
     role: "Business Implementation Lead",
@@ -116,18 +123,19 @@ export const experience: Job[] = [
       "Built cost and timeline models from MTA ridership data for a proposed NYC to Long Island system. I worked with the engineering, business and policy teams.",
   },
   {
-    role: "Fundraising Analyst (volunteer)",
+    role: "Research Editorial Assistant",
+    org: "IJBAS",
+    date: "July 2022 to present",
+    description:
+      "I review papers for the journal before they go out. I trace every reference and citation back to its source to make sure it really says what the paper claims it does.",
+  },  {
+    role: "Fundraising Analyst",
     org: "Belize Play It Forward",
     date: "Sept 2024 to May 2025",
     description:
       "Fundraising and donor data analysis for youth sports programs.",
   },
-  {
-    role: "Reviewer",
-    org: "IJBAS",
-    description:
-      "I review papers for the journal before they go out. I trace every reference and citation back to its source to make sure it really says what the paper claims it does.",
-  },
+
 ];
 
 // Each row scrolls as its own conveyor belt. Rows are grouped by theme but

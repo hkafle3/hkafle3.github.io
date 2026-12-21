@@ -65,6 +65,10 @@ function Hero() {
           <p className="hero-rotate" aria-live="polite">
             <span className="hero-i">I</span>
             <span className="hero-words">
+              {/* invisible copy of the longest phrase, so the column is always wide enough */}
+              <span className="hero-sizer" aria-hidden="true">
+                {rotating.reduce((a, b) => (b.length > a.length ? b : a))}
+              </span>
               {rotating.map((word, n) => (
                 <span key={word} className={n === i ? "on" : ""}>
                   {word}
@@ -117,7 +121,7 @@ function About() {
           </div>
           <div className="about-row">
             <span className="label">
-              <MdAutoAwesome /> Into
+              <MdAutoAwesome /> Research interests
             </span>
             <span className="chips">
               {education.interests.map((x) => (
@@ -133,7 +137,7 @@ function About() {
   );
 }
 
-function ProjectVisual({ p, index }: { p: Project; index: number }) {
+function ProjectVisual({ p }: { p: Project }) {
   if (p.image) {
     return (
       <div className="project-visual">
@@ -143,7 +147,6 @@ function ProjectVisual({ p, index }: { p: Project; index: number }) {
   }
   return (
     <div className="project-visual project-visual-blank" aria-hidden="true">
-      <span className="blank-num">0{index + 1}</span>
       <span className="blank-title">{p.title}</span>
       <span className="blank-stack">{p.stack.join("  /  ")}</span>
     </div>
@@ -165,13 +168,12 @@ function Work() {
             <article className={`project reveal ${n % 2 ? "flip" : ""}`} key={p.title}>
               {primary ? (
                 <a href={primary} target="_blank" rel="noreferrer" className="project-visual-link">
-                  <ProjectVisual p={p} index={n} />
+                  <ProjectVisual p={p} />
                 </a>
               ) : (
-                <ProjectVisual p={p} index={n} />
+                <ProjectVisual p={p} />
               )}
               <div className="project-body">
-                <div className="project-num">0{n + 1}</div>
                 <h3>{p.title}</h3>
                 <p className="project-tag">{p.tag}</p>
                 {p.award && (
