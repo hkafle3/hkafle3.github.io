@@ -86,7 +86,7 @@ export const projects: Project[] = [
     stack: ["Swift", "SwiftUI", "Python", "Bluetooth LE"],
     image: gimliImg,
     links: [
-      { label: "Live site", href: "https://hkafle3.github.io/Gimli/" },
+      { label: "Live site", href: "https://gimli-labs.github.io/Gimli/" },
       {
         label: "Docs",
         href: "https://docs.google.com/document/d/1-rKeeaGmnTHwiKPxjOLUkd6rxhtiPMXWKxCNUu0urbI/edit",
